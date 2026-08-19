@@ -1,0 +1,31 @@
+{
+  "name": "Sudoku — barczynski.dev",
+  "short_name": "Sudoku",
+  "description": "Minimalist Sudoku puzzle game with 4 difficulty levels, daily challenge, smart pencil notes, and statistics.",
+  "start_url": "/sudoku/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "orientation": "portrait",
+  "categories": ["games", "puzzle"],
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Daily Challenge",
+      "url": "/sudoku/?mode=daily",
+      "description": "Play today's daily puzzle"
+    },
+    {
+      "name": "New Game",
+      "url": "/sudoku/?new=true",
+      "description": "Start a new Sudoku game"
+    }
+  ]
+}
