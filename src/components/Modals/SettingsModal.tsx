@@ -9,6 +9,9 @@ interface SettingsModalProps {
   onUpdateSettings: (newSettings: Partial<SudokuSettings>) => void;
   isDark: boolean;
   onToggleTheme: () => void;
+  isInstallable?: boolean;
+  isInstalled?: boolean;
+  onPromptInstall?: () => void;
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
@@ -18,6 +21,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onUpdateSettings,
   isDark,
   onToggleTheme,
+  isInstallable,
+  isInstalled,
+  onPromptInstall,
 }) => {
   if (!isOpen) return null;
 
@@ -51,6 +57,35 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               {isDark ? '🌙 Dark' : '☀️ Light'}
             </button>
           </div>
+
+          {isInstallable && (
+            <div className="setting-row">
+              <div className="setting-info">
+                <span className="setting-title">Install App (PWA)</span>
+                <span className="setting-desc">Add icon to home screen and play offline</span>
+              </div>
+              <button
+                type="button"
+                className="toggle-pill on"
+                onClick={onPromptInstall}
+                aria-label="Install App"
+              >
+                📲 Install
+              </button>
+            </div>
+          )}
+
+          {isInstalled && (
+            <div className="setting-row">
+              <div className="setting-info">
+                <span className="setting-title">PWA Mode</span>
+                <span className="setting-desc">App is installed & offline ready</span>
+              </div>
+              <span className="toggle-pill on" style={{ cursor: 'default' }}>
+                ✓ Offline Ready
+              </span>
+            </div>
+          )}
 
           <div className="setting-row">
             <div className="setting-info">

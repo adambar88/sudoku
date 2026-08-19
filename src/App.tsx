@@ -4,6 +4,7 @@ import { useAccessibility } from './hooks/useAccessibility';
 import { useKeyboardControls } from './hooks/useKeyboardControls';
 import { useSudokuGame } from './hooks/useSudokuGame';
 import { useTimer } from './hooks/useTimer';
+import { usePWA } from './hooks/usePWA';
 import { THEME_KEY } from './storage/storage';
 import { Difficulty, Digit } from './types/sudoku';
 
@@ -63,6 +64,9 @@ function App() {
   const isPlaying = status === 'playing';
   const isPaused = status === 'paused';
   const { seconds: elapsedTime } = useTimer(isPlaying, isPaused, 0);
+
+  // PWA install and offline status
+  const { isInstallable, isInstalled, promptInstall } = usePWA();
 
   // Modals state
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -261,6 +265,9 @@ function App() {
         onUpdateSettings={updateSettings}
         isDark={isDark}
         onToggleTheme={toggleTheme}
+        isInstallable={isInstallable}
+        isInstalled={isInstalled}
+        onPromptInstall={promptInstall}
       />
 
       <StatsModal
